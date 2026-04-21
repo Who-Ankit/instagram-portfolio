@@ -1,0 +1,454 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fafafa;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   MAIN APP CONTAINER
+========================= */
+.app {
+  max-width: 430px;          /* Instagram mobile width */
+  margin: 0 auto;
+  background: #fff;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;        /* 🔥 PREVENT LAYOUT BREACH */
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  background: white;
+  padding: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* =========================
+   STORIES
+========================= */
+.stories {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.stories::-webkit-scrollbar {
+  display: none;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 15px;
+  font-size: 12px;
+}
+
+.story img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #e1306c;
+  margin-bottom: 4px;
+  object-fit: cover;
+}
+
+/* =========================
+   FEED & POSTS
+========================= */
+.feed {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px; /* space for bottom nav */
+}
+
+.post {
+  background: white;
+  width: 100%;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  overflow: hidden;          /* 🔑 FIX IMAGE BREACH */
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.post-header strong {
+  font-size: 14px;
+}
+
+/* Feed avatar */
+.avatar-sm {
+  width: 28px;               /* Instagram feed size */
+  height: 28px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+/* Feed avatar (HOME PAGE) */
+.avatar-sm {
+  width: 24px;              /* Instagram size */
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  display: block;
+  flex-shrink: 0;
+}
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about {
+  padding: 15px;
+}
+
+.about-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.about-header img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.about h4 {
+  margin: 15px 0 5px;
+}
+
+.about p {
+  font-size: 14px;
+  color: #444;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-tags span {
+  background: #efefef;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+
+/* Actual post image ONLY */
+.post-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-height: 450px;
+}
+
+
+
+/* Actions */
+.post-actions {
+  padding: 10px;
+  font-size: 18px;
+}
+
+.post-actions span {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 430px;
+  width: 100%;
+  height: 55px;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid #ddd;
+  font-size: 22px;
+  z-index: 100;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: black;
+}
+
+/* Notification badge */
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* =========================
+   PROFILE PAGE
+========================= */
+.profile {
+  padding: 15px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Large profile avatar */
+.profile-avatar-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.profile-grid img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+.login {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.login h1 {
+  margin-bottom: 20px;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+}
+
+.login input {
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.login button {
+  padding: 10px;
+  background: #3897f0;
+  border: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* =========================
+   SEARCH PAGE
+========================= */
+.search {
+  padding-top: 10px;
+}
+
+.search-input {
+  width: 95%;
+  margin: 10px auto;
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.search-grid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* =========================
+   ADD POST PAGE
+========================= */
+.add-post {
+  padding: 15px;
+}
+
+.add-post h2 {
+  text-align: center;
+}
+
+.add-post form {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-post input,
+.add-post textarea,
+.add-post button {
+  width: 100%;
+}
+
+.add-post textarea {
+  height: 80px;
+}
+
+.add-post button {
+  background: #3897f0;
+  border: none;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.preview {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+.notifications {
+  padding: 15px;
+}
+
+.notifications h3 {
+  text-align: center;
+}
+
+.notification {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.notification:last-child {
+  border-bottom: none;
+}
+
+/* =========================
+   DESKTOP ENHANCEMENT
+========================= */
+@media (min-width: 768px) {
+  body {
+    background: #eee;
+  }
+
+  .app {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+}
+
+/* =========================
+   REELS (4:3 RATIO)
+========================= */
+/* =========================
+   BOLLYWOOD REELS (4:3)
+========================= */
+
+.reels {
+  padding: 10px;
+  padding-bottom: 70px; /* space for bottom nav */
+}
+
+/* 4:3 reel container */
+.reel {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: black;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Video */
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Caption overlay */
+.reel-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 10px;
+  border-radius: 4px;
+  max-width: 85%;
+}
+/* Resume download button */
+.resume-btn {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 8px 14px;
+  background: #3897f0;
+  color: white;
+  font-size: 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.resume-btn:hover {
+  opacity: 0.9;
+}
+
